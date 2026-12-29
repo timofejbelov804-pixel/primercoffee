@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кофейня «Утро»</title>
+<meta name="claude:search" content="Одностраничный сайт-пример кофейни: меню с ценами, товары с собой, часы работы и адрес с картой. Название и данные примерные. Шаблон сайта для кафе.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Nunito:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6efe4;--ink:#3b2418;--head:#ecd9bd;--sun:#c98a4b;--a:#fffaf2;--b:#fffaf2;--c:#fffaf2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Nunito,sans-serif}
+.wrap{max-width:600px;margin:auto;padding:0 20px}
+header.wrap{position:relative;max-width:none;background:var(--head);color:var(--ink);text-align:left;padding:30px max(20px,calc((100% - 560px)/2)) 0;overflow:hidden}
+h1,h2{font-family:Unbounded,sans-serif;line-height:1.15}
+h1{font-size:clamp(2rem,10vw,3.6rem);margin:0 0 12px}
+header p{margin:0 0 10px;max-width:420px}
+#now{font-weight:800}
+nav{display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap}
+nav a{background:#fffaf2;color:#3b2418;padding:8px 16px;border-radius:30px;text-decoration:none;font-weight:800}
+header::after{content:"";display:block;width:240px;height:120px;margin:40px 0 0 36px;border-radius:240px 240px 0 0;background:var(--sun);box-shadow:0 0 0 18px rgb(201 138 75/.4),0 0 0 36px rgb(201 138 75/.2)}
+h2{font-size:1.35rem;margin:36px 0 12px}
+ul{list-style:none;margin:0;padding:6px 18px;border:2px solid var(--sun);border-radius:22px;box-shadow:6px 6px 0 var(--sun)}
+#drinks{background:var(--a)}#food{background:var(--b)}#goods{background:var(--c)}
+li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;font-weight:800}
+li+li{border-top:1px dashed var(--sun)}
+li small{display:block;font-weight:500}
+li b{white-space:nowrap;font-size:1.1rem}
+section>a{display:inline-block;margin:6px 10px 6px 0;background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:800}
+footer{margin:36px 0 24px;font-size:.85rem}
+.cup{position:absolute;z-index:1;bottom:14px;left:calc(max(20px,(100% - 560px)/2) + 111px);width:90px;height:56px;background:#3b2418;border-radius:0 0 40px 40px}
+.cup::after{content:"";position:absolute;right:-24px;top:8px;width:18px;height:24px;border:7px solid #3b2418;border-left:0;border-radius:0 20px 20px 0}
+.cup i{position:absolute;bottom:62px;width:8px;height:24px;border-radius:8px;background:#fff;opacity:0;animation:steam 2.4s ease-in infinite}
+.cup i:nth-child(1){left:20px}.cup i:nth-child(2){left:42px;animation-delay:.8s}.cup i:nth-child(3){left:64px;animation-delay:1.6s}
+@keyframes steam{30%{opacity:.8}100%{opacity:0;transform:translateY(-30px) scaleY(1.3)}}
+h1{animation:pop .7s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+header::after{animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 26px rgb(201 138 75/.4),0 0 0 54px rgb(201 138 75/.2)}}
+ul{animation:up .6s ease-out both}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+li,nav a,section>a{transition:transform .2s}
+li:hover{transform:translateX(8px)}
+nav a:hover,section>a:hover{transform:rotate(-3deg) scale(1.08)}
+html{scroll-behavior:smooth}
+@media(min-width:900px){
+header.wrap{min-height:380px;padding:70px calc((100% - 1040px)/2 + 20px) 40px;padding-left:max(30px,calc((100% - 1040px)/2 + 20px))}
+header p{max-width:480px}
+header::after{position:absolute;right:max(80px,calc((100% - 1040px)/2 + 60px));bottom:0;width:340px;height:170px;margin:0;border-radius:340px 340px 0 0}
+.cup{left:auto;right:calc(max(80px,(100% - 1040px)/2 + 60px) + 125px);bottom:30px}
+main.wrap{max-width:1080px;display:grid;grid-template-columns:repeat(6,1fr);gap:0 28px;align-items:start}
+section{grid-column:span 2}
+section:nth-of-type(n+4){grid-column:span 3}
+section.wide.wide,footer{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.card{padding:12px 18px;background:var(--a);border:2px solid var(--sun);border-radius:22px;box-shadow:6px 6px 0 var(--sun)}
+.card p{margin:0 0 8px;font-weight:800}
+.card>a{display:inline-block;margin:4px 8px 4px 0;background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:30px;text-decoration:none;font-weight:800}
+ul{background:var(--a)}
+@media(min-width:900px){section:nth-of-type(n+9){align-self:stretch;display:flex;flex-direction:column}section:nth-of-type(n+9)>:last-child{flex:1}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#21140d;--ink:#f6efe4;--head:#3b2418;--a:#2e1d13;--b:#2e1d13;--c:#2e1d13}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#21140d;--ink:#f6efe4;--head:#3b2418;--a:#2e1d13;--b:#2e1d13;--c:#2e1d13}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>Кофейня «Утро»</h1>
+<p>Примерная, 1. Варим кофе с восьми утра, в выходные с девяти.</p>
+<p id="now">Открыто ежедневно</p>
+<nav><a href="#menu">Меню</a><a href="#shop">Домой</a><a href="#contacts">Как найти</a></nav>
+<div class="cup" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+<main class="wrap">
+<section>
+<h2 id="menu">Кофе и чай</h2><ul id="drinks"></ul>
+</section>
+<section>
+<h2>К кофе</h2><ul id="food"></ul>
+</section>
+<section>
+<h2 id="shop">Домой</h2><ul id="goods"></ul>
+</section>
+<section class="wide">
+<h2>О нас</h2>
+<p>«Утро» — маленькая кофейня у дома. Здесь можно быстро взять кофе по дороге на работу или посидеть с ноутбуком. Выпечку достаём из печи каждое утро.</p>
+</section>
+<section class="wide">
+<h2>Зимнее меню</h2>
+<ul><li><span>Какао с маршмеллоу<small>300 мл</small></span><b>7,50 р.</b></li><li><span>Латте «Имбирный пряник»<small>350 мл</small></span><b>9,00 р.</b></li><li><span>Глинтвейн безалкогольный<small>300 мл</small></span><b>8,00 р.</b></li></ul>
+</section>
+<section class="wide">
+<h2>Завтраки</h2>
+<ul><li><span>Овсяная каша<small>с бананом и орехами</small></span><b>7,00 р.</b></li><li><span>Омлет<small>с овощами и тостом</small></span><b>10,50 р.</b></li><li><span>Комбо «Утро»<small>круассан и капучино</small></span><b>10,00 р.</b></li></ul>
+</section>
+<section class="wide">
+<h2>Торты на заказ</h2>
+<p>Медовик, наполеон или чизкейк целиком. Закажите за два дня по телефону и заберите в кофейне.</p>
+</section>
+<section class="wide">
+<h2>Частые вопросы</h2>
+<ul><li><span>Есть ли Wi-Fi и розетки?<small>Да, пароль напишем на чеке.</small></span><b></b></li><li><span>Можно с собакой?<small>Да, нальём воды.</small></span><b></b></li><li><span>Есть растительное молоко?<small>Овсяное и кокосовое.</small></span><b></b></li></ul>
+</section>
+<section>
+<h2>Часы работы</h2>
+<ul><li>Понедельник–пятница<b>8:00–21:00</b></li><li>Суббота и воскресенье<b>9:00–22:00</b></li></ul>
+</section>
+<section>
+<h2 id="contacts">Как нас найти</h2>
+<div class="card">
+<p>г. Минск, ул. Примерная, 1<br>+375 (29) 000-00-00</p>
+<a href="https://yandex.by/maps/?text=Минск" target="_blank" rel="noopener">Открыть карту</a>
+<a href="tel:+375290000000">Позвонить</a>
+</div>
+</section>
+<footer>Это пример сайта: название, цены и контакты вымышленные.</footer>
+</main>
+<script>
+// Меню меняется здесь: [название, описание, цена в рублях]
+const data={
+drinks:[["Эспрессо","",3.5],["Капучино","250 мл",6],["Латте","350 мл",7],["Раф ванильный","350 мл",8.5],["Чай листовой","чёрный или зелёный",5]],
+food:[["Круассан","сливочный",5.5],["Сырники","со сметаной и ягодным соусом",11],["Чизкейк","классический",9],["Сэндвич","с курицей и сыром",10]],
+goods:[["Зерно «Дом»","250 г",22],["Дрип-пакеты","10 штук",18],["Термокружка","350 мл",35],["Подарочный сертификат","на любую покупку",30]]
+};
+for(const [id,items] of Object.entries(data))
+  document.getElementById(id).innerHTML=items.map(([n,d,p])=>`<li><span>${n}<small>${d}</small></span><b>${p.toFixed(2).replace('.',',')} р.</b></li>`).join('');
+// Статус по минскому времени
+const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Minsk'}));
+const we=t.getDay()%6===0,open=we?9:8,close=we?22:21,h=t.getHours();
+document.getElementById('now').textContent=h>=open&&h<close?`Сейчас открыто, до ${close}:00`:'Сейчас закрыто';
+</script>
+</body>
+</html>
